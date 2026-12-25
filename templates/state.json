@@ -2,8 +2,8 @@
   "campaign_id": "",
   "workspace": "",
   "hypothesis": "",
-  "mode": "theory-development",
-  "skill_version": "v1.5.0",
+  "mode": null,
+  "skill_version": "v1.6.0-custom",
   "skill_commit": "",
   "verification_record": "verification_record.json",
   "current_stage": 0,
@@ -84,5 +84,11 @@
   },
   "finished": false,
   "started_at": "",
-  "last_checkpoint": ""
+  "last_checkpoint": "",
+  "private_repository": "",
+  "exploration": {
+    "status": "not_decided",
+    "plan_approved": false,
+    "direction_approved": false
+  }
 }

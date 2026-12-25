@@ -1,0 +1,31 @@
+# Never commit credentials, private configuration, local build caches, or raw
+# restricted inputs. Inspect each actual file for secrets and authorization.
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+.git-credentials
+credentials*
+secrets*
+restricted/
+raw_restricted/
+.claude/settings.local.json
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+*.aux
+*.out
+*.toc
+*.synctex.gz
+manuscript.log
+*.olean
+*.ilean
+*.trace
+lean_proofs/build/
+.DS_Store
+Thumbs.db

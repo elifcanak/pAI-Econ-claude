@@ -76,7 +76,7 @@ Current budget (adjustable): 1 claim, 5 attempts, 120 s per Lean call,
 On SKIP, record it and go on:
 
 ```bash
-python lean_verification/runner/lean_verify.py skip   --workspace Exploration/Project_NNN_<Abbrev>   --declined-by "human:<name>" --reason "<their reason>"
+python lean_verification/runner/lean_verify.py skip   --workspace <PRIVATE_WORKSPACE>   --declined-by "human:<name>" --reason "<their reason>"
 ```
 
 A skipped stage and a stage that silently failed to run look identical to a
@@ -104,7 +104,7 @@ Read, and formalize from, the approved artifacts only:
 Scaffold the workspace:
 
 ```bash
-python lean_verification/runner/lean_verify.py init --workspace Exploration/Project_NNN_<Abbrev>
+python lean_verification/runner/lean_verify.py init --workspace <PRIVATE_WORKSPACE>
 ```
 
 Four files appear under `<workspace>/lean_proofs/EconLean/`:
@@ -199,7 +199,7 @@ verbatim answer:
 
 ```bash
 python lean_verification/runner/lean_verify.py lock \
-  --workspace Exploration/Project_NNN_<Abbrev> \
+  --workspace <PRIVATE_WORKSPACE> \
   --approved-by "human:<name>" \
   --response "<their verbatim answer>" \
   --claim-id P_C5 \
@@ -249,7 +249,7 @@ auxiliary lemma was necessary.
 
 ```bash
 python lean_verification/runner/lean_verify.py attempt \
-  --workspace Exploration/Project_NNN_<Abbrev> \
+  --workspace <PRIVATE_WORKSPACE> \
   --claim-id P_C5 \
   --strategy "one line on what this attempt changed" \
   --mathlib-lemma pow_le_one₀ --mathlib-lemma Finset.sum_range_add
@@ -322,7 +322,7 @@ python lean_verification/runner/lean_verify.py budget --workspace <W> --extend \
 ## 5. Stage 7a.4 — Independent verification
 
 ```bash
-python lean_verification/runner/lean_verify.py audit --workspace Exploration/Project_NNN_<Abbrev>
+python lean_verification/runner/lean_verify.py audit --workspace <PRIVATE_WORKSPACE>
 ```
 
 This command, not the model's judgment, assigns the status. Six checks:
@@ -368,7 +368,7 @@ powershell -ExecutionPolicy Bypass -File <workspace>/lean_proofs/open_in_vscode.
 To regenerate without re-auditing:
 
 ```bash
-python lean_verification/runner/lean_verify.py vscode --workspace Exploration/Project_NNN_<Abbrev>
+python lean_verification/runner/lean_verify.py vscode --workspace <PRIVATE_WORKSPACE>
 ```
 
 **Why a launcher rather than "open folder".** The Step 7a workspace is

@@ -123,7 +123,8 @@ See `memory/feedback-pdf-style.md` for complete style rules.
 
 ## Project Structure
 
-- All projects live under `Exploration/Project_NNN_<ModelAbbrev>/`
-- Number new projects by scanning `Exploration/` with Bash `find`, not Glob
-  (Glob has returned false negatives on this repo)
+- This public repository contains reusable workflow instructions and original public examples.
+- Each research project lives outside it in a separate verified private Git repository, retaining the original internal stage files and directories.
+- Follow `docs/customized-workflow.md` for Stage -1, evidence, decisions and synchronization.
+
 - Pipeline skill: `theoretical-economics-claude-skill` — see `SKILL.md`

@@ -1,6 +1,9 @@
 <a href="https://doi.org/10.5281/zenodo.20686025"><img src="https://zenodo.org/badge/1268830527.svg" alt="DOI"></a>
 # pAI-Econ-claude
 
+**本分支的定制规则 / Customized fork:** [Private research workflow](docs/customized-workflow.md). 新研究项目必须保存在独立的私有仓库中；不得写入本公共仓库。保留原始研究流程并添加可选 Stage -1、证据记录与私有同步。下文原版说明与定制规则冲突时，以定制规则为准。
+
+
 <p align="center">
   <a href="https://doi.org/10.48550/arXiv.2607.21268"><img alt="arXiv" src="https://img.shields.io/badge/arXiv-2607.21268-b31b1b"></a>
   <img alt="Status" src="https://img.shields.io/badge/status-theory--harness-blue">
@@ -827,14 +830,7 @@ Brutal Skeptic 的职责是攻击项目。如果一个想法能经受住这个 p
 
 ## 输出结构
 
-每次运行的产出统一存放在 `Exploration/` 目录下，按项目编号和模型简写命名。
-
-自 2026 年 7 月 9 日起，`Exploration/` 整体列入 `.gitignore`：新项目工作区和生成的稿件默认只保留在本地，不会随仓库提交。如需公开某个项目，手动执行：
-
-```bash
-git add -f Exploration/Project_NNN_<Name>/
-```
-
+新研究项目必须保存在单独的私有 GitHub 仓库及本地目录中。保留下方原始内部文件结构，但不得将研究文件写入或上传至本公共仓库。参见 [定制规则](docs/customized-workflow.md)。
 
 ```text
 Exploration/
@@ -1246,7 +1242,7 @@ pAI-Econ-claude/
 │   └── author_style_guide_default.md
 ├── legacy/                               # 原 pAI/MSc 流水线遗留文件（仅存档，非活跃流程）
 └── Exploration/                          # 所有项目工作区（自动生成；已列入 .gitignore，
-    └── Project_NNN_<ModelAbbrev>/        #   默认不提交，需公开时用 git add -f 手动上传）
+    └── Project_NNN_<ModelAbbrev>/        #   仅保留公开示例，不用于新研究）
 ```
 
 ---

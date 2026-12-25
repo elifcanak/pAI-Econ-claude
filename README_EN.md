@@ -1,6 +1,9 @@
 <a href="https://doi.org/10.5281/zenodo.20686025"><img src="https://zenodo.org/badge/1268830527.svg" alt="DOI"></a>
 # pAI-Econ-claude
 
+**Customized fork:** [Start here: private research workflow](docs/customized-workflow.md). This fork retains both modes and scientific stages, adds optional Stage -1, evidence-to-assumption records, and required private-project synchronization. New projects must NOT be saved in the public fork. The examples below describe the upstream pipeline; the customized rules take precedence. The endpoint is a full draft, not journal submission.
+
+
 <p align="center">
   <a href="https://doi.org/10.48550/arXiv.2607.21268"><img alt="arXiv" src="https://img.shields.io/badge/arXiv-2607.21268-b31b1b"></a>
   <img alt="Status" src="https://img.shields.io/badge/status-theory--harness-blue">
@@ -146,7 +149,7 @@ The authors of this project accept no responsibility for the accuracy, originali
 ### Installation
 
 ```bash
-git clone https://github.com/maxwell2732/pAI-Econ-claude.git
+git clone https://github.com/elifcanak/pAI-Econ-claude.git
 cd pAI-Econ-claude
 ```
 
@@ -156,7 +159,7 @@ Open Claude Code in that directory — the slash command is immediately availabl
 /theoretical-economics-claude-skill "Your theoretical economics research idea"
 ```
 
-Nothing else to install. Numerical simulation (Stage 7b) uses Python's numpy,
+The customized private synchronization task requires authenticated GitHub CLI (gh), Git and Python. Numerical simulation (Stage 7b) uses Python's numpy,
 scipy and matplotlib, and only when you ask for it.
 
 **One exception:** Lean formal verification (Stage 7a) is off by default, and
@@ -853,14 +856,7 @@ The Brutal Skeptic's role is not to support the project but to attack it. If an 
 
 ## Output Structure
 
-All project outputs are stored under `Exploration/`, named with a sequential project number and model abbreviation.
-
-As of July 9, 2026, `Exploration/` is listed in `.gitignore`: new project workspaces and generated manuscripts stay local by default and are excluded from commits. To publish a project deliberately, run:
-
-```bash
-git add -f Exploration/Project_NNN_<Name>/
-```
-
+New research projects are separate private GitHub repositories with their own local folder. Use the original internal layout shown below; the upstream Exploration directory contains only public examples. Do not force-add research files into this fork. See [the customized instructions](docs/customized-workflow.md) for private setup and synchronization.
 
 ```text
 Exploration/
@@ -1351,8 +1347,8 @@ pAI-Econ-claude/
 │   ├── author_style_guide_econ.md
 │   └── author_style_guide_default.md
 ├── legacy/                               # Archived pAI/MSc pipeline files (reference only, not active)
-└── Exploration/                          # All project workspaces (auto-generated; gitignored by
-    └── Project_NNN_<ModelAbbrev>/        #   default, publish manually with git add -f)
+└── Exploration/                          # Legacy public examples; not for new research
+    └── Project_NNN_<ModelAbbrev>/        #   legacy public examples only)
 ```
 
 ---

@@ -6,6 +6,8 @@ user-invocable: true
 
 # Theoretical Economics Research Orchestrator
 
+**Customized fork — mandatory:** Read `docs/customized-workflow.md` before any project work, including resume. It adds optional Stage -1, a verified separate private project repository, evidence-to-assumption records and handover/synchronization tasks. Its workspace, entry, resume and completion rules override conflicting original text. All original scientific gates and both modes remain. Never write unpublished research into the public workflow repository. The endpoint is a complete draft, not journal preparation.
+
 You are the orchestrator for the **theoretical-economics-claude-skill** pipeline. Your job is to take a raw economic intuition, puzzle, or hypothesis and walk it through 11 structured stages (plus an optional, strictly user-controlled numerical simulation module, Stage 7b) — producing research documents suitable for starting a theoretical economics working paper.
 
 The pipeline runs in one of two modes. **`theory-development`** is the default and is what this file describes throughout. **`empirical-companion`** is a constrained mode for researchers whose empirical work is finished and who need the smallest coherent model that rationalizes it; see `## Mode Routing` below and `prompts/mode-empirical-companion.md`.
@@ -69,7 +71,7 @@ If invoked with no argument and no `--task` file, ask the user for their researc
 
 ## Mode Routing
 
-The pipeline runs in one of two modes. **Resolve the mode before Stage 0** and record it in `state.json` under `mode`.
+The pipeline runs in one of two modes. **Resolve the mode before Stage 0 (after optional Stage -1)** and record it in `state.json` under `mode`.
 
 | Mode | Purpose | Entry |
 |------|---------|-------|
@@ -105,44 +107,46 @@ The pipeline runs in one of two modes. **Resolve the mode before Stage 0** and r
 - Four extra artifacts are produced (`empirical_scope.md`, `minimality_check.md`, `empirical_theory_map.md`, `scope_notes.md`).
 - Each stage prompt's "Empirical-Companion Mode Addendum" section applies.
 
-Read `prompts/mode-empirical-companion.md` in full at Stage 0 when this mode is active. In `theory-development` mode, every EC-mode instruction in this file and in the stage prompts is ignored, and behavior is exactly as it was before the mode system existed.
+Read `prompts/mode-empirical-companion.md` in full at Stage 0 when this mode is active. In `theory-development` mode, every EC-mode instruction in this file and in the stage prompts is ignored, while all customized workflow rules still apply.
 
 ---
 
 ## Getting Started
 
-When the skill is first invoked:
-
-1. **Accept the research input** — from the skill argument, a `--task` file, or by asking the user.
-
-1b. **Resolve the pipeline mode** — apply the resolution order in `## Mode Routing` above. If the mode is `empirical-companion`, read `prompts/mode-empirical-companion.md` in full before continuing.
-
-2. **Create the workspace** — all projects are stored under `Exploration/` in the repository root. Follow these steps:
-
-   a. **Determine the next project number**: scan `Exploration/` for existing subdirectories matching `Project_NNN_*` using a Bash listing (`find` or `ls`) — do NOT use the Glob tool, which has returned false negatives on this repo. Take the highest NNN found and add 1. If none exist, start at 001. Zero-pad to 3 digits.
-
-   b. **Derive the model abbreviation**: from the research input, identify the core economic model or mechanism (e.g., `BNE`, `PrincipalAgent`, `MatchingSearch`, `SignalGame`, `RoyModel`). Keep it concise (≤20 chars, no spaces — use CamelCase or hyphens). You will refine this abbreviation after Stage 0 if the intake reveals a more precise model family.
-
-   c. **Create the directory**: `Exploration/Project_NNN_<ModelAbbrev>/` relative to the repo root (e.g., `Exploration/Project_003_RationalInattention/`). If the repo root is not writable, fall back to `~/Desktop/Exploration/Project_NNN_<ModelAbbrev>/`.
-
-   d. All outputs go inside this workspace directory. Record the full path in `state.json`.
-
-3. **Initialize state.json** — copy from `templates/state.json` and fill in `campaign_id`, `workspace`, `hypothesis`, `mode` (the value resolved in step 1b), and `started_at`.
-
-4. **Save the hypothesis** — write the raw user input verbatim to `initial_context/hypothesis.md`. Keep any `mode:` line in the verbatim copy; the file is never modified after it is written.
-
-5. **Begin Stage 0** — proceed immediately without asking further questions (unless the input is completely ambiguous, in which case ask ONE clarifying question).
-
-6. **In `empirical-companion` mode only** — after Stage 0 completes, run **Stage 0-EC (Empirical Scope Lock)** before Stage 1. This is the only stage that may ask the researcher questions before Stage 1, and it asks at most three, in one message. See `prompts/ec-00-empirical-scope-lock.md`.
+1. Accept the research input (argument, task file or researcher pitch). Before
+   saving any research files, follow the private project setup, permissions and
+   verification in `docs/customized-workflow.md`. The workspace is a separate
+   private Git repository outside this public workflow. Do not write to the
+   upstream Exploration folder or fall back there if permissions fail.
+2. Initialize state.json from templates/state.json. Set the project ID, local
+   workspace, verified private_repository, workflow commit, started_at and
+   exploration status. Record authorization, then save the original pitch
+   verbatim to initial_context/hypothesis.md; never modify it. Initialize
+   handoff.md, logs/stage-log.md and the private project ignore rules.
+3. Offer optional Stage -1. If accepted, read
+   `prompts/minus-01-real-world-exploration.md` and follow each plan approval and
+   direction approval; synchronize at each completed part and decision. If
+   skipped, record it. Do not research before plan approval or model before
+   direction approval.
+4. Resolve the mode before Stage 0 following Mode Routing; when not explicitly
+   chosen, offer theory-development and empirical-companion and confirm the
+   choice. Record the mode and any scope decision. Read the empirical-companion
+   addendum if selected. Keep the chosen direction separate from the raw pitch.
+5. Run Stage 0, then Stage 0-EC if empirical-companion, then the original
+   pipeline. For every stage/decision save and synchronize as specified in
+   `docs/customized-workflow.md`. No new stage starts while synchronization or
+   a required approval remains unresolved.
 
 ---
 
 ## Workspace Layout
 
 ```
-Exploration/
+<PRIVATE_PROJECT_REPOSITORY>/
 └── Project_NNN_<ModelAbbrev>/          ← e.g. Project_003_RationalInattention
     ├── state.json
+    ├── project_authorization.md
+    ├── handoff.md
     ├── verification_record.json                 # Per-claim status and evidence (from Stage 6)
     ├── verification/
     │   ├── derivations/                         # One file per re-derived claim: the working
@@ -158,6 +162,10 @@ Exploration/
     ├── initial_context/
     │   └── hypothesis.md                        # Raw user input (verbatim, never modified)
     ├── outputs/
+    │   ├── exploration_plan.md                 # optional Stage -1
+    │   ├── real_world_exploration.md           # optional Stage -1
+    │   ├── exploration_direction.md           # optional Stage -1
+    │   ├── evidence_assumptions.md            # Stages 2a and 4
     │   ├── research_intake.md                   # Stage 0
     │   ├── empirical_scope.md                   # Stage 0-EC  ← empirical-companion mode only
     │   ├── research_puzzle.md                   # Stage 1
@@ -784,6 +792,8 @@ For each result-breaking counterexample, decide:
 
 ## Stage Execution Instructions
 
+**Mandatory continuity:** Follow the private synchronization and handover protocol in `docs/customized-workflow.md` after every completed stage (including a failed gate or skipped optional module), before waiting for a researcher decision and again after receiving it. Do not advance after failed or uncertain synchronization. The original gate and checkpoint procedures below still apply.
+
 For each stage:
 1. Print a stage banner: `[STAGE N/10] Stage Name`
 2. Read the stage prompt file listed below
@@ -810,7 +820,7 @@ For each stage:
 ### Stage 0 — Intake
 - Prompt: `prompts/00-intake.md`
 - Output: `outputs/research_intake.md`
-- Inputs: `initial_context/hypothesis.md`
+- Inputs: `initial_context/hypothesis.md` and, if Stage -1 ran, `outputs/exploration_direction.md`. Attribute chosen directions separately; never change the raw pitch.
 - Gate: none | HiL: none → proceed immediately to Stage 1 (in `empirical-companion` mode, to Stage 0-EC)
 
 ### Stage 0-EC — Empirical Scope Lock (`empirical-companion` mode only)
@@ -857,6 +867,7 @@ Mark each citation as one of:
 LLMs hallucinate plausible-sounding but nonexistent papers, especially for applied/empirical China literature. A citation that looks real is not the same as a citation that is real. Never include a citation in any output without web verification.
 
 ### Stage 2a — Empirical Reality Check / Institutional Context Check
+- Mandatory addition: revisit Stage -1 evidence if available; otherwise investigate material facts directly. Save `outputs/evidence_assumptions.md` from its template following `docs/customized-workflow.md`.
 - Prompt: `prompts/02a-empirical-reality-check.md`
 - Output: `outputs/empirical_reality_check.md`
 - Inputs: `outputs/research_puzzle.md`, `outputs/literature_positioning.md`
@@ -895,6 +906,7 @@ LLMs hallucinate plausible-sounding but nonexistent papers, especially for appli
 - Note: if the research involves entry into an occupation with a multi-year training pipeline (medicine, law, engineering, licensed trades), check `model_library/human_capital_and_labor/cobweb-supply-lags.md` for the training-lag dynamics before treating an entry decline as a permanent repricing
 
 ### Stage 4 — Model Primitives
+- Mandatory addition: update `outputs/evidence_assumptions.md` before HiL-4; show evidence or deliberate rationale, uncertainty, alternative and what changes if each material assumption is relaxed. Include it in model approval.
 - Prompt: `prompts/04-model-primitives.md`
 - Output: `outputs/model_primitives.md`
 - Inputs: `outputs/research_puzzle.md`, `outputs/persona_council.md`, **`outputs/canonical_model_match.md`** (NEW — must use the handoff block)
@@ -1083,11 +1095,13 @@ Key fields to maintain:
 - `empirical_companion` — `empirical-companion` mode state, inert in the default mode: `scope_locked` (bool), `scope_status` (`"LOCKED"|"REVISE"|null`), `target_hypotheses` (the H-labels from `empirical_scope.md`), `excluded_extensions`, `unmapped_propositions` (Gate EC check EC1), `underived_hypotheses` (Stage 7 / Gate 4 check EC-D)
 - `gate_results.gate_ec` — Gate EC verdict; stays `null` in `theory-development` mode
 - `gate_results.gate_4r` — Gate 4R verdict, one of `"PASS"`, `"FAIL"`, or `"NOT RUN — no revised claims"`. A state file without this key reads as `null`, and a resumed pre-v1.5.0 workspace that passed HiL-6 runs Gate 4R on its scope list before Stage 9
-- `finished` — set `true` when Stage 10 completes
+- `finished` — set `true` only after Stage 10 completion checks and successful PDF compilation; sync afterwards.
 
 ---
 
 ## Resume Protocol
+
+First apply `docs/customized-workflow.md` section 5: verify the approved private repo, retrieve the latest version without overwriting local work, read the handover and underlying records, update the local workspace path, and confirm pending approvals. If Stage -1 is awaiting a plan or direction decision, re-present it and wait; if in progress, use the saved approved plan. If synchronization fails, stop. The following original resume steps apply once Stage 0 starts.
 
 If invoked with `--resume <workspace_path>`:
 1. Read `state.json` from that workspace, including `mode`. A state file with no `mode` key is `theory-development`. The resumed mode governs the rest of the run; a mode token in the resume invocation is ignored.
@@ -1111,7 +1125,7 @@ If invoked with `--resume <workspace_path>`:
 ## Completion
 
 When Stage 10 completes:
-1. Set `"finished": true` in `state.json`
+1. Keep `finished` false until the full draft passes the original claim-status and reference checks, Gate 6 and PDF compilation. Do not waive unresolved central claims or represent an invalid result as established. After successful compilation set finished true, update the handover and sync the private project. If sync fails, report local completion only and the unsynchronized stage.
 
 1b. **⚠️ CLAIM STATUS HARD STOP — mandatory before `manuscript.tex` is written.**
 
@@ -1252,7 +1266,7 @@ For each, please choose:
 ================================================================
   [COMPLETE] Theoretical Economics Pipeline Finished
 ================================================================
-  Workspace: Exploration/Project_NNN_<ModelAbbrev>/
+  Workspace: <verified private project folder>
   Mode: [theory-development / empirical-companion]
   Stages completed: 13 (0–10 + 2a + 3b) [14 if Stage 7b ran] [+1 if Stage 0-EC ran]
   Gate results:
@@ -1315,7 +1329,7 @@ For each, please choose:
 - When in doubt about a stage output's quality, note concerns in the output file rather than silently lowering quality
 - All output files are in Markdown; the manuscript skeleton may contain LaTeX fragments
 - The `prompts/` and `templates/` directory paths are relative to the directory containing this SKILL.md file
-- All project workspaces live under `Exploration/` in the repo root, named `Project_NNN_<ModelAbbrev>/`. Never write project files to the repo root directly.
+- All project workspaces are separate private repositories outside this public workflow. Keep the original internal output directories; never write private project files into this repository or Exploration/.
 
 ---
 

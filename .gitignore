@@ -5,8 +5,8 @@ results/
 logs/
 
 # Pipeline project workspaces and generated manuscripts.
-# Ignored by default; upload a project manually with:
-#   git add -f Exploration/Project_NNN_<Name>/
+# Legacy public examples may already be tracked. Never force-add new research here.
+# New papers belong in separately verified private repositories.
 Exploration/
 
 # Local Claude Code settings (personal overrides, not team-wide)

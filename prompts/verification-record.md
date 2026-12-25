@@ -78,7 +78,7 @@ Field semantics follow the entry. `null` and `[]` are meaningful; omitting a req
 ```json
 {
   "schema_version": "1.0",
-  "workspace": "Exploration/Project_NNN_<Abbrev>",
+  "workspace": "<PRIVATE_WORKSPACE>",
   "skill_version": "v1.5.0",
   "skill_commit": "<git short hash, or \"unknown\">",
   "claims": [
