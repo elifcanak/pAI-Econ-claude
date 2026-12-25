@@ -4,10 +4,10 @@
 
 | Step | What the AI does | The researcher decides |
 |---|---|---|
-| 1. Pitch | Saves the unstructured pitch unchanged and returns a refined version | Is this what I mean? |
+| 1. Pitch | Saves the unstructured pitch unchanged and returns a refined version with a search plan | Is this what I mean, and is this where to look? |
 | 2. Search | Finds up to 40 clearly relevant documents and reads a little of each | |
 | 3. Document list | Summarizes each document and says why it may be worth reading | Which documents to read in full |
-| 4. Full reading | Reads each chosen document from beginning to end | |
+| 4. Full reading | Says which chosen documents it can open and which the researcher must download, then reads each from beginning to end | Provides the missing documents |
 | 5. Report | Summarizes each document, then combines the summaries into a one-minute and a five-minute overall analysis | Which research direction to pursue |
 
 Do not start a step before the decision above it is recorded. After any change
@@ -27,20 +27,32 @@ Save `outputs/refined_pitch.md` and show it in the conversation:
    addition as a suggestion. Do not add assumptions or expected results.
 3. Points that are unclear, as short questions, only if the answer changes the
    search.
-4. The search steps: kinds of sources, starting websites and search words. Mark
-   those not yet checked. Cover academic research, official rules and guidance,
-   policy reports, and industry sources as relevant. Choose countries by where
-   the most relevant activity is found, and add any the researcher names. By
-   default use only websites and documents originally in English (official
+4. The search plan, chosen for this topic. Mark anything not yet checked:
+   - **Non-academic sources:** starting websites and practitioners' search words,
+     covering official rules and guidance, policy reports and industry sources.
+   - **Economic search words:** the terms economists use for each mechanism in
+     the pitch, with one line on what each is meant to find.
+   - **Journals:** those to check one by one, grouped by field, with their ABS
+     rating and why they fit the topic (see `prompts/academic-search.md`).
+   - **Working paper sites:** those to check, and why.
+
+   Choose countries by where the most relevant activity is found, and add any
+   the researcher names. By default use only websites and documents originally in English (official
    English versions of multilingual law count), and state what this may miss.
 
 Record `exploration.status = awaiting_pitch_approval` and sync. Do not search
-until the researcher agrees; then record `pitch_approved = true`.
+until the researcher agrees to the refined pitch and the search plan; then
+record `pitch_approved = true`.
 
 ## Step 2: Search and read lightly
 
 Use the refined pitch as the guide. Do not enter confidential terms in public
 searches. Include documents that disagree with each other or with the pitch.
+
+Search for both kinds of sources: academic papers, following
+`prompts/academic-search.md`, and non-academic sources such as rules, official
+guidance, policy reports, company documents and news. Record all searches in
+`outputs/search_log.md`.
 
 For each candidate read only enough to know what it contains: the abstract or
 executive summary and, if useful, the introduction and conclusion. Read the
@@ -55,11 +67,11 @@ refined pitch. Stop at a lower number rather than fill the list.
 Save `outputs/document_list.md` and show it in the conversation. Group the
 documents by the question they help answer. For each one give:
 
-- **Reference:** authors, title, year, publisher or journal, link, and length.
+- **Reference:** authors, title, year, publisher or journal, link, and length if
+  known. For a journal article add its ABS rating.
 - **Type:** for example theory paper, data study, law, official guidance, policy
   report, company document or news.
 - **Read so far:** the exact parts read.
-- **Full text:** freely available, or needed from the researcher.
 - **Summary:** one paragraph the length of a standard abstract (about 150 to 200
   words), in the AI's own words: the context, the question, the method or kind
   of evidence, the main content and the stated conclusions. Only what the parts
@@ -68,13 +80,20 @@ documents by the question they help answer. For each one give:
   refined pitch. Keep this separate from the summary.
 
 Treat the list as an interim result, not as evidence: draw no findings from it.
-Say which questions have few or no documents.
+Say how many academic and non-academic documents it contains, and which questions
+have few or no documents.
 
 Record `exploration.status = awaiting_document_selection` and sync. Ask which
 documents to read in full; then record the choice in `selected_documents` and
 set `document_selection_approved = true`.
 
 ## Step 4: Full reading
+
+First check access to the chosen documents only. Add to `outputs/document_list.md`
+and show in the conversation two lists: those the AI can open in full, with the
+version it will read, and those the researcher needs to download, with a link for
+each. Follow the full-text rules in `prompts/academic-search.md`. Start reading
+the accessible ones while waiting for the rest.
 
 Read every chosen document from the first page to the last, including footnotes,
 tables, figures and appendices. Read the text directly. Do not rely on a

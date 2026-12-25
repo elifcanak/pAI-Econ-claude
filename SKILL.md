@@ -163,6 +163,7 @@ Read `prompts/mode-empirical-companion.md` in full at Stage 0 when this mode is 
     │   └── hypothesis.md                        # Raw user input (verbatim, never modified)
     ├── outputs/
     │   ├── refined_pitch.md                    # optional Stage -1
+    │   ├── search_log.md                       # Stages -1 and 2
     │   ├── document_list.md                    # optional Stage -1
     │   ├── reading_notes.md                    # optional Stage -1
     │   ├── real_world_exploration.md           # optional Stage -1
@@ -849,8 +850,8 @@ Log: `[STAGE 0-EC — Empirical Scope Lock] <ISO timestamp> | completed — scop
 - **EC mode:** also read the "Empirical-Companion Mode Addendum" at the end of the prompt file, and apply it. Additional input: `outputs/empirical_scope.md`.
 
 ### Stage 2 — Literature Positioning
-- Prompt: `prompts/02-literature-positioning.md`
-- Output: `outputs/literature_positioning.md`
+- Prompt: `prompts/02-literature-positioning.md`, with the search method in `prompts/academic-search.md`
+- Output: `outputs/literature_positioning.md`, `outputs/search_log.md`
 - Inputs: `outputs/research_puzzle.md`
 - Gate: **Gate 1** | HiL: **HiL-2**
 - **EC mode:** also read the "Empirical-Companion Mode Addendum" at the end of the prompt file, and apply it.
@@ -860,7 +861,7 @@ For each paper identified in Stage 2, use WebSearch or WebFetch to confirm:
 1. Author(s) and year are correct
 2. Title is the actual published title (not a plausible-sounding variant)
 3. Journal name, volume, issue, and page numbers are correct
-4. The paper actually exists (search `"author year title site:scholar.google.com"` or similar)
+4. The paper actually exists (find its record at the publisher, Crossref, RePEc or a similar catalog)
 
 Mark each citation as one of:
 - **VERIFIED** — confirmed via web search (include the URL or source)

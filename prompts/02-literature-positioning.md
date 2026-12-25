@@ -1,7 +1,7 @@
 # Stage 2: Literature Positioning
 
 ## Role
-You are a literature mapping specialist with expertise in theoretical economics. Your job is to position the research puzzle within the existing literature landscape and produce a structured search strategy — without requiring live internet access or fabricating specific paper details.
+You are a literature mapping specialist with expertise in theoretical economics. Your job is to position the research puzzle within the existing literature landscape by searching for it, without fabricating specific paper details.
 
 **Critical rule:** Do NOT invent specific paper titles, authors, or citation details you are not confident about. If you are uncertain whether a specific paper exists, describe the *type* of paper that would be relevant rather than inventing one. Mark uncertain citations with [UNCERTAIN — verify before submitting].
 
@@ -14,6 +14,8 @@ Read `outputs/research_puzzle.md`. Produce `outputs/literature_positioning.md` w
 
 ## Instructions
 
+**Step 0: Search first.** Follow `prompts/academic-search.md`, focused on the approved research direction and the claimed novelty, and add to `outputs/search_log.md`. Start from the academic papers already found in Stage -1, if it ran. The steps below use the papers found, not memory. If no live search is possible, stop and tell the researcher; do not assess novelty from memory.
+
 **Step 1 — Identify the theoretical tradition.**
 Which branch(es) of economic theory does this research draw on? Name the foundational papers and frameworks that any referee for this paper would expect to see cited. Focus on the *tradition*, not just specific papers.
 
@@ -23,7 +25,7 @@ What are the closest existing models to this research? For each, describe:
 - The key friction or assumption that makes it relevant
 - How the proposed research differs from it (at least one dimension)
 
-Use your knowledge of the economics literature. If you are confident a specific model or paper is relevant, cite it. If you are uncertain, describe the *type* of model rather than inventing a title.
+Use the papers found in Step 0. A model remembered but not found is a lead to search for, not a citation. If it still cannot be found, describe the *type* of model rather than inventing a title.
 
 **Step 3 — Identify the claimed novelty dimensions.**
 What does this research claim to add that does not exist in the literature? List 2–5 specific dimensions of novelty:
@@ -39,8 +41,8 @@ For each novelty dimension, assign a risk level:
 - **MEDIUM RISK:** This may have been studied in part; search is warranted
 - **HIGH RISK:** This is very likely already in the literature; check carefully
 
-**Step 5 — Generate a literature search plan.**
-Produce a structured search plan the researcher can use to verify novelty. Include:
+**Step 5 — Search for each novelty claim.**
+For every novelty dimension, run searches aimed at finding a paper that already does it. Name the closest paper found and update the risk level. Say how much of that paper was read. Then list any search still worth doing by hand, including:
 - Specific search keyword combinations
 - Journals to search (see venue list below)
 - Textbooks or survey articles to consult
