@@ -88,8 +88,9 @@
   "private_repository": "",
   "exploration": {
     "status": "not_decided",
-    "plan_approved": false,
-    "structure_approved": false,
+    "pitch_approved": false,
+    "document_selection_approved": false,
+    "selected_documents": [],
     "direction_approved": false
   }
 }

@@ -53,11 +53,14 @@ researcher-defined conclusion is not an established result.
 Every substantive report starts with a short, plain-language summary of the
 most important findings, open decisions and what happens next. Use a layered
 structure: one-minute summary giving the big picture across all findings (common
-patterns, differences, expected changes); five-minute version; 20-minute detailed findings;
-then supporting evidence, method and references for checking. Keep facts, views,
-interpretation and unknowns visibly separate. In comparisons show each dimension separately
+patterns, differences, expected changes); five-minute version; detailed findings, as long
+as the material needs; then supporting evidence, method and references for checking. Keep what a
+source says separate from the AI's own analysis. For Stage -1 follow the fixed report
+structure in its instructions. The Stage -1 report leaves out what is
+unknown; later stages still record open claims and failed checks. In comparisons show each dimension separately
 and any aggregate scores with their weights. Avoid undefined labels,
-redundancy and unverified claims. Stop further search when added sources
+redundancy and unverified claims. State truthfully how much of each source was read,
+and never present a partly read source as read in full. Stop further search when added sources
 would not materially change the answer; ask before expanding scope.
 
 At each major scientific choice explain what is being approved, why it matters,
@@ -67,7 +70,7 @@ submission. Use public or invented material in reusable examples.
 
 ## 3. Evidence and assumption record
 
-At Stage 2a, read the Stage -1 report and approved direction if present.
+At Stage 2a, read the Stage -1 report, reading notes and approved direction if present.
 Otherwise investigate material real-world claims directly. Save
 `outputs/evidence_assumptions.md` from `templates/evidence_assumptions.md`.
 For every consequential factual premise include a stable ID, source title,
@@ -129,7 +132,7 @@ Read project_authorization.md, handoff.md, state.json and all referenced
 evidence, gates, proofs and decisions. Resolve missing or conflicting records.
 Update the current machine's workspace path without changing project identity,
 mode, or prior records. Confirm next action and pending researcher approvals.
-Re-present outstanding plan/structure/direction approvals for Stage -1; otherwise use
+Re-present outstanding pitch, document-selection and direction approvals for Stage -1; otherwise use
 the original pipeline's resume logic. A finished draft is not reopened without
 the researcher requesting it. Providers may need different commands and tools;
 the same saved research records carry over. Share only authorized files.

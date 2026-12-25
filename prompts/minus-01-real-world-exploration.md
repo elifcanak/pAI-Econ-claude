@@ -1,123 +1,199 @@
 # Optional Stage -1: Explore a research idea before formal modeling
 
-## Inputs and approval
+## Overview
 
-Read the researcher's unchanged unstructured pitch, including examples, hunches,
-questions, uncertainties and any proposed mechanisms. Preserve it in the
-private project. Ask whether this pre-model investigation is useful; skipping
-does not disable later literature or reality checks. No external investigation
-before the researcher approves the plan.
+| Step | What the AI does | The researcher decides |
+|---|---|---|
+| 1. Pitch | Saves the unstructured pitch unchanged and returns a refined version | Is this what I mean? |
+| 2. Search | Finds up to 40 clearly relevant documents and reads a little of each | |
+| 3. Document list | Summarizes each document and says why it may be worth reading | Which documents to read in full |
+| 4. Full reading | Reads each chosen document from beginning to end | |
+| 5. Report | Summarizes each document, then combines the summaries into a one-minute and a five-minute overall analysis | Which research direction to pursue |
 
-Propose and save `outputs/exploration_plan.md` including:
+Do not start a step before the decision above it is recorded. After any change
+to these steps, show the complete updated version in the conversation.
 
-1. Main objective and questions, mapping to each part of the pitch.
-2. Initial categories/arrangements and how to identify material alternatives.
-3. Search workflow: the exact steps, starting websites, search words and source
-   allowance per step. Include searches on how common each practice is, how it
-   varies, and what is expected to change. Mark websites and terms not yet
-   checked. Cover academic and institutional research as
-   relevant; primary operating rules, official guidance and technical
-   documents; industry reports, news and participant accounts; policy reports
-   from regulators, central banks or international organizations where relevant.
-   Choose countries by where the most relevant activity is found, not from a
-   preset list, and add any the researcher names. By default use only websites
-   and documents originally in English (official English versions of
-   multilingual law count), and state how this limits coverage.
-4. Method for verifying source details, distinguishing claims from evidence
-   and rules from practice, pilot from routine use, and outdated from current.
-5. Scope, stopping rule, expected deliverable, and what is out of scope.
-6. Expected connections between observations, mechanisms, and model questions,
-   not predetermined assumptions or results.
+## Step 1: Refine the pitch
 
-Explain in plain words every term the researcher did not use, and mark which
-examples came from the pitch and which are unverified suggestions.
+Save the researcher's unstructured pitch verbatim in the private project and
+never change it. Ask whether this pre-model investigation is useful; skipping
+does not disable later literature or reality checks.
 
-Show the full search workflow in the conversation, not only in the file. After
-every adjustment show the complete updated version before asking for approval.
+Save `outputs/refined_pitch.md` and show it in the conversation:
 
-Record `exploration.status = awaiting_plan_approval` in state.json; update the
-handover and synchronize authorized files. Explicitly ask for approval. Amend
-the plan if requested; do not research until approval is recorded.
+1. The refined pitch: the main question, the sub-questions and the scope, in
+   plain words.
+2. What was changed, added or left out compared with the original. Mark every
+   addition as a suggestion. Do not add assumptions or expected results.
+3. Points that are unclear, as short questions, only if the answer changes the
+   search.
+4. The search steps: kinds of sources, starting websites and search words. Mark
+   those not yet checked. Cover academic research, official rules and guidance,
+   policy reports, and industry sources as relevant. Choose countries by where
+   the most relevant activity is found, and add any the researcher names. By
+   default use only websites and documents originally in English (official
+   English versions of multilingual law count), and state what this may miss.
 
-## Approved investigation
+Record `exploration.status = awaiting_pitch_approval` and sync. Do not search
+until the researcher agrees; then record `pitch_approved = true`.
 
-Find distinct arrangements, including alternatives not mentioned in the pitch.
-For each arrangement reconstruct one concrete, documented example in order:
-what triggers it; who acts and when; who sends what, to whom; what each party
-knows; what the recipient can do; who pays, benefits and bears losses; whether
-participation is voluntary, compensated, mandatory or governed by regulation.
-If a step cannot be verified, label it unknown; if an example is hypothetical,
-label it explicitly and do not present it as observed practice. Use dated,
-linked evidence with exact sections/pages where available. Do not enter
-confidential terms in public searches. Verify material details against primary
-sources where possible and record disagreements, missing evidence and limits.
-Distinguish documented findings from inferences and modeling suggestions.
+## Step 2: Search and read lightly
 
-## Structure approval
+Use the refined pitch as the guide. Do not enter confidential terms in public
+searches. Include documents that disagree with each other or with the pitch.
 
-After collecting the evidence and before writing the report, save
-`outputs/report_structure.md` with the actual headings in order, what was found
-under each, a sample section using the labels below, and the source list. Show
-the structure in the conversation. Record
-`exploration.status = awaiting_structure_approval` and sync. Do not write the
-report until the researcher approves; then record `structure_approved = true`.
+For each candidate read only enough to know what it contains: the abstract or
+executive summary and, if useful, the introduction and conclusion. Read the
+document's own text; a search-result snippet or another site's description is
+not enough. Confirm title, authors, year and publisher.
 
-## Deliverable and next decision
+List at most 40 documents. Include one only if it is clearly relevant to the
+refined pitch. Stop at a lower number rather than fill the list.
 
-Save a single report `outputs/real_world_exploration.md` following the approved
-structure. It has three reading levels, in this order, each readable alone:
+## Step 3: Document list
 
-1. One minute: the big picture across all findings (see below).
-2. Five minutes: key terms, main answers, the distinctions that matter and the
-   research directions.
-3. 20 minutes: the detailed findings. Source details and method follow, for
-   checking only.
+Save `outputs/document_list.md` and show it in the conversation. Group the
+documents by the question they help answer. For each one give:
 
-The one-minute summary combines the detailed findings; it is not a list of
-examples and adds nothing the detailed findings do not support. Write it last,
-in about 200 words. As far as the evidence allows, it says:
+- **Reference:** authors, title, year, publisher or journal, link, and length.
+- **Type:** for example theory paper, data study, law, official guidance, policy
+  report, company document or news.
+- **Read so far:** the exact parts read.
+- **Full text:** freely available, or needed from the researcher.
+- **Summary:** one paragraph the length of a standard abstract (about 150 to 200
+  words), in the AI's own words: the context, the question, the method or kind
+  of evidence, the main content and the stated conclusions. Only what the parts
+  read support.
+- **Why it may be worth reading:** one or two sentences linking it to the
+  refined pitch. Keep this separate from the summary.
 
-- how things generally work today and which practices are most common;
-- which patterns hold broadly, where practice diverges, how much, and why;
-- what is changing and what is expected next, including regulation;
-- what this means, and the biggest unknown.
+Treat the list as an interim result, not as evidence: draw no findings from it.
+Say which questions have few or no documents.
 
-Name a specific case only if the big picture is unclear without it. Say how
-"most common" was judged. Attribute each expectation about the future to its
-source, or label it as interpretation; never state it as fact. If the evidence
-cannot support a general statement, say so.
+Record `exploration.status = awaiting_document_selection` and sync. Ask which
+documents to read in full; then record the choice in `selected_documents` and
+set `document_selection_approved = true`.
 
-In the detailed findings, under each topic keep four labels separate, in this order:
+## Step 4: Full reading
 
-- **Fact:** confirmed in a named source.
-- **View:** what a named party says or believes, who they are, and what they may
-  gain from it.
-- **Interpretation:** the AI's own reading of the evidence.
-- **Unknown:** not found or not verifiable.
+Read every chosen document from the first page to the last, including footnotes,
+tables, figures and appendices. Read the text directly. Do not rely on a
+summary, a keyword search, or a helper that reports back selected parts.
 
-Write for a first-time reader. Explain each term where it first appears in each
-reading level, mention nothing before it is introduced, and do not rely on the
-plan, the pitch or any other document. Keep modeling ideas under research
-directions only.
+If the full text cannot be opened, or a part is unreadable, say so and ask the
+researcher for a copy. Never count a partly read document as read in full. Keep
+copies of documents out of both repositories.
 
-The detailed findings include:
+After each document, and before starting the next, add to
+`outputs/reading_notes.md`:
 
-- A comparison of arrangements and traceable answers to every pitch question.
-- Concrete example paths, sources, date, exact evidence, and unknowns.
-- Links from observations to possible actions, information, timing, costs,
-  benefits, constraints, assumptions, competing mechanisms and candidate
-  economic questions (including welfare/policy where relevant). Explain how
-  each material alternative could change the proposed economic analysis.
-- A shortlist of promising research directions, rationale, limits, and open
-  factual questions; no would-be equilibrium conclusion stated as proven.
+- the pages read;
+- who wrote and published it, when, and what kind of document it is;
+- its question, method, evidence, conclusions and key message;
+- everything it says that is relevant to any question in the refined pitch, even
+  if it is a side point in the document, with the page or section, and who says
+  it when the document reports someone else's statement;
+- the assumptions and limits the document itself states;
+- any practice it describes, step by step as far as the document goes: what
+  triggers it, who acts and when, who sends what to whom, what each party knows
+  and can do, who pays, benefits and bears losses, and whether taking part is
+  voluntary, paid or required.
 
-Do not carry out incremental searches once further work is unlikely to change
-the decision.
+Record only what the document says. Keep the AI's own thoughts for the overall
+analysis in a separate section of the notes.
+
+If the chosen documents point to another important source, propose it; do not
+add it without approval. Report progress as the number of documents fully read.
+
+## Step 5: Report and next decision
+
+Save a single report `outputs/real_world_exploration.md`. The structure is
+always the same and needs no approval:
+
+1. **One minute:** the overall analysis in about 200 words.
+2. **Five minutes:** the overall analysis in about 1,000 words.
+3. **Document summaries:** one per document read in full.
+
+Write the document summaries first, then the five-minute version from them, then
+the one-minute version.
+
+### Document summaries
+
+Give each document its own title and, below it, one line with authors,
+publisher, year, number of pages and link. Then write, like an executive summary
+of the document:
+
+1. **What it is:** the type of document (for example policy report, theory paper,
+   empirical analysis, law or proposal, company document, news article), its
+   purpose, and how it reaches its conclusions.
+2. **Key takeaways:** what its authors want the reader to take away: the main
+   message, the most important findings, numbers and claims, and the challenges
+   and limits they point out.
+3. **Also relevant to the research questions:** anything else in the document that
+   helps answer a question in the refined pitch, even when it is a side point.
+   Leave this part out if there is nothing to add.
+
+A summary contains only what that document says. Everything under its title is
+understood to come from it, so do not label statements as facts or views. Do not
+add interpretation, evaluation, comparison with other documents or outside
+knowledge (except a plain definition of a term). Keep the document's own
+strength of claim: do not turn its estimate, opinion, assumption or plan into
+something firmer. When it reports what someone else says, name that person or
+group. Give page or section numbers.
+
+### Overall analysis (one minute and five minutes)
+
+This is where the AI interprets and consolidates. Combine the document summaries
+through the lens of the refined pitch. Organize by its questions, never document
+by document.
+
+Think like the researcher who wrote the pitch: someone who wants to understand
+how a practice works among those involved, what economic mechanisms motivate or
+hinder it, how policymakers try to influence it, and what it means for the
+participants, their customers and others affected. As far as the documents allow,
+the five-minute version covers:
+
+- which distinct forms the practice takes, how many were found, how they differ,
+  and which are most common;
+- on what terms people take part: voluntary or required, paid or unpaid, and what
+  else they gain or risk, such as access or reputation;
+- which economic mechanisms drive or hinder it, and under which conditions;
+- what policymakers do to promote or require it, and what is expected to change;
+- what it means for the participants, their customers and others affected;
+- patterns that hold broadly, and where documents or countries differ and why.
+
+Adapt these points to the pitch; its questions come first. The one-minute version
+gives only the big picture: the main answers, patterns, differences and outlook.
+
+Name the documents each main point rests on. Word it so that the reader can tell
+what the documents say from what the AI concludes. Say how strong the support is
+when it matters, for example when it comes from a company describing its own
+product. Every statement must be traceable to the document summaries.
+
+### Rules for the whole report
+
+- Use only documents read in full.
+- Do not use separate sections or labels for facts, views, interpretations or
+  unknowns.
+- Leave out what is unknown or was not found. Do not list gaps, and do not fill
+  them with a guess. If a question in the pitch has no answer in the documents,
+  tell the researcher in the conversation, once, and offer to look for more.
+- Write for a first-time reader. Explain each term where it first appears in
+  each part and in each summary, mention nothing before it is introduced, and do
+  not rely on the pitch, the document list or any other file.
+
+### Next decision
+
+Propose two to four possible research directions in the conversation, not in the
+report, each with the reason and the documents behind it. Never state a possible
+model result as proven.
 
 Ask the researcher which direction to pursue or whether more investigation is
 necessary. Record `exploration.status = awaiting_direction_approval` and sync.
-After explicit direction approval save `outputs/exploration_direction.md` and
+After explicit direction approval save `outputs/exploration_direction.md`, with
+the economic questions, assumptions and competing explanations to examine, and
 set status to `complete`; then choose the mode and proceed to Stage 0. If skipped,
 record `skipped`. Stage 0 reads the unchanged pitch and the chosen direction
-separately. Stage 2a revisits the report and Stage 4 records assumptions; no stage
-inherits unverified claims as facts. Journal preparation is outside this stage.
+separately. Stage 2a revisits the report and reading notes, and Stage 4 records
+assumptions; no stage inherits unverified claims as facts. Journal preparation
+is outside this stage.
