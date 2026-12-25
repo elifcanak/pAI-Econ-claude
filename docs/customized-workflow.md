@@ -52,8 +52,10 @@ researcher-defined conclusion is not an established result.
 
 Every substantive report starts with a short, plain-language summary of the
 most important findings, open decisions and what happens next. Use a layered
-structure: five-minute summary; 20-minute main findings; detailed supporting
-evidence, method and references. In comparisons show each dimension separately
+structure: one-minute summary giving the big picture across all findings (common
+patterns, differences, expected changes); five-minute version; 20-minute detailed findings;
+then supporting evidence, method and references for checking. Keep facts, views,
+interpretation and unknowns visibly separate. In comparisons show each dimension separately
 and any aggregate scores with their weights. Avoid undefined labels,
 redundancy and unverified claims. Stop further search when added sources
 would not materially change the answer; ask before expanding scope.
@@ -127,7 +129,7 @@ Read project_authorization.md, handoff.md, state.json and all referenced
 evidence, gates, proofs and decisions. Resolve missing or conflicting records.
 Update the current machine's workspace path without changing project identity,
 mode, or prior records. Confirm next action and pending researcher approvals.
-Re-present outstanding plan/direction approvals for Stage -1; otherwise use
+Re-present outstanding plan/structure/direction approvals for Stage -1; otherwise use
 the original pipeline's resume logic. A finished draft is not reopened without
 the researcher requesting it. Providers may need different commands and tools;
 the same saved research records carry over. Share only authorized files.

@@ -124,10 +124,10 @@ Read `prompts/mode-empirical-companion.md` in full at Stage 0 when this mode is 
    verbatim to initial_context/hypothesis.md; never modify it. Initialize
    handoff.md, logs/stage-log.md and the private project ignore rules.
 3. Offer optional Stage -1. If accepted, read
-   `prompts/minus-01-real-world-exploration.md` and follow each plan approval and
-   direction approval; synchronize at each completed part and decision. If
-   skipped, record it. Do not research before plan approval or model before
-   direction approval.
+   `prompts/minus-01-real-world-exploration.md` and follow each plan,
+   structure and direction approval; synchronize at each completed part and decision. If
+   skipped, record it. Do not research before plan approval, write
+   the report before structure approval, or model before direction approval.
 4. Resolve the mode before Stage 0 following Mode Routing; when not explicitly
    chosen, offer theory-development and empirical-companion and confirm the
    choice. Record the mode and any scope decision. Read the empirical-companion
@@ -163,6 +163,7 @@ Read `prompts/mode-empirical-companion.md` in full at Stage 0 when this mode is 
     │   └── hypothesis.md                        # Raw user input (verbatim, never modified)
     ├── outputs/
     │   ├── exploration_plan.md                 # optional Stage -1
+    │   ├── report_structure.md                 # optional Stage -1
     │   ├── real_world_exploration.md           # optional Stage -1
     │   ├── exploration_direction.md           # optional Stage -1
     │   ├── evidence_assumptions.md            # Stages 2a and 4
@@ -1101,7 +1102,7 @@ Key fields to maintain:
 
 ## Resume Protocol
 
-First apply `docs/customized-workflow.md` section 5: verify the approved private repo, retrieve the latest version without overwriting local work, read the handover and underlying records, update the local workspace path, and confirm pending approvals. If Stage -1 is awaiting a plan or direction decision, re-present it and wait; if in progress, use the saved approved plan. If synchronization fails, stop. The following original resume steps apply once Stage 0 starts.
+First apply `docs/customized-workflow.md` section 5: verify the approved private repo, retrieve the latest version without overwriting local work, read the handover and underlying records, update the local workspace path, and confirm pending approvals. If Stage -1 is awaiting a plan, structure or direction decision, re-present it and wait; if in progress, use the saved approved plan. If synchronization fails, stop. The following original resume steps apply once Stage 0 starts.
 
 If invoked with `--resume <workspace_path>`:
 1. Read `state.json` from that workspace, including `mode`. A state file with no `mode` key is `theory-development`. The resumed mode governs the rest of the run; a mode token in the resume invocation is ignored.

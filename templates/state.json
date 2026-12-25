@@ -89,6 +89,7 @@
   "exploration": {
     "status": "not_decided",
     "plan_approved": false,
+    "structure_approved": false,
     "direction_approved": false
   }
 }
