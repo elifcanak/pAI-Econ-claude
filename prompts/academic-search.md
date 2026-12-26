@@ -86,7 +86,7 @@ the working paper differs from the published version, say which one was read.
 A paper listed as free in a catalog may still not open; test it. For a licensed
 paper, give the researcher the list of papers and library links.
 The researcher checks that the library and publisher allow use with an AI tool,
-then downloads the papers and puts them in a local folder outside both
-repositories. Never download licensed papers automatically or in bulk, and never
-copy them into a repository. If use with AI is not allowed, work from an open
+then downloads the papers. Collect and store the files as described under
+"Resource files" in `docs/customized-workflow.md`. Never download licensed papers
+automatically or in bulk, and never commit them to a repository. If use with AI is not allowed, work from an open
 version or leave the paper out.

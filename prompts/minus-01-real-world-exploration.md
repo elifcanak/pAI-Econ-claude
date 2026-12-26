@@ -6,8 +6,8 @@
 |---|---|---|
 | 1. Pitch | Saves the unstructured pitch unchanged and returns a refined version with a search plan | Is this what I mean, and is this where to look? |
 | 2. Search | Finds up to 40 clearly relevant documents and reads a little of each | |
-| 3. Document list | Summarizes each document and says why it may be worth reading | Which documents to read in full |
-| 4. Full reading | Says which chosen documents it can open and which the researcher must download, then reads each from beginning to end | Provides the missing documents |
+| 3. Document list | Summarizes each document and says why it may be worth reading | Which documents to read in full, and where to store the files |
+| 4. Collect, store and read | Says which chosen documents it can open and which the researcher must download, stores all files in the researcher's cloud folder, then reads each from beginning to end | Provides the missing documents |
 | 5. Report | Summarizes each document, then combines the summaries into a one-minute and a five-minute overall analysis | Which research direction to pursue |
 
 Do not start a step before the decision above it is recorded. After any change
@@ -87,7 +87,11 @@ Record `exploration.status = awaiting_document_selection` and sync. Ask which
 documents to read in full; then record the choice in `selected_documents` and
 set `document_selection_approved = true`.
 
-## Step 4: Full reading
+In the same message ask where to store the files: the cloud location and the name
+of the topic folder. Suggest both. See "Resource files" in
+`docs/customized-workflow.md`.
+
+## Step 4: Collect, store and read
 
 First check access to the chosen documents only. Add to `outputs/document_list.md`
 and show in the conversation two lists: those the AI can open in full, with the
@@ -95,13 +99,18 @@ version it will read, and those the researcher needs to download, with a link fo
 each. Follow the full-text rules in `prompts/academic-search.md`. Start reading
 the accessible ones while waiting for the rest.
 
+When the researcher says the downloads are ready, collect all files and upload
+them, following "Resource files" in `docs/customized-workflow.md`. Do this without
+being asked again. Repeat it whenever files are added later. A failed upload does
+not stop the reading.
+
 Read every chosen document from the first page to the last, including footnotes,
 tables, figures and appendices. Read the text directly. Do not rely on a
 summary, a keyword search, or a helper that reports back selected parts.
 
 If the full text cannot be opened, or a part is unreadable, say so and ask the
-researcher for a copy. Never count a partly read document as read in full. Keep
-copies of documents out of both repositories.
+researcher for a copy. Never count a partly read document as read in full. Never
+commit copies of documents to either repository.
 
 After each document, and before starting the next, add to
 `outputs/reading_notes.md`:

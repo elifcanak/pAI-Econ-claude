@@ -95,8 +95,8 @@ the handover. Record the exact workflow revision. Mark unfinished work clearly.
 
 Then inspect the complete change list and contents of each proposed file.
 Use ONLY the explicit authorized files that belong to this paper; review for
-secrets, restricted sources and unintended files. If permission is unclear,
-ask. Never stage entire repositories, directories, or use force-add.
+secrets, restricted sources and unintended files. Document copies follow section 5.
+If permission is unclear, ask. Never stage entire repositories, directories, or use force-add.
 
 Run the guarded synchronization task, substituting the verified absolute paths
 and the reviewed individual project-relative filenames:
@@ -121,7 +121,68 @@ switch and at session end; if the session is interrupted, resuming checks
 unsaved work first. File review is a responsibility of the researcher and AI,
 not fully automated by the script.
 
-## 5. Resume from another device or provider
+## 5. Resource files
+
+Copies of source documents (papers, reports, saved web pages) are never committed
+to a repository. They have one local folder and one cloud folder per research topic.
+
+**Location.** Ask the researcher once per project for the cloud location and the
+topic folder's name, and suggest both. The default service is Google Drive:
+
+```text
+<location>/<topic folder>/resources/
+```
+
+Record the service, location, folder name, folder links and the approval in
+`project_authorization.md`. This approval covers uploads of resource files to that
+folder only. Ask again before using another place or another kind of file.
+
+**Collect.** Copy every downloaded or opened document into `sources/` in the private
+project folder, which `.gitignore` must exclude. Leave the researcher's originals
+where they are. Match each file to the document list by its content, not its file
+name, skip identical copies, and name it `NN Author Year short title.ext`, where
+`NN` is its number in the document list.
+
+**Create the folder,** through the researcher's connected Google Drive account:
+
+1. Look for the topic folder at the approved location. Reuse it if it was created
+   for this project; if another folder has the same name, ask. Otherwise create it
+   with inherited sharing turned off, then create `resources` inside it. Do not
+   create it through the Google Drive app: it would take over the sharing of the
+   folder above it.
+2. Check who can open both folders. If anyone besides the researcher can, stop and
+   ask: licensed papers may not be shared.
+
+**Upload,** through the Google Drive app for computers (Google Drive for desktop).
+The app must not sync the workflow or project folders themselves: that can damage
+Git repositories and duplicates the files. If it does, tell the researcher.
+
+3. Find the `resources` folder on the drive the app adds to the computer (for
+   example `G:/My Drive/...`) and run:
+
+   ```text
+   python <WORKFLOW>/scripts/resource_upload.py --folder "<PROJECT>/sources" --target "<resources folder on this computer>"
+   ```
+
+   It copies only missing files, checks each copy and never overwrites. Show the
+   researcher anything under `conflict` or `refused`. Never delete a cloud file.
+4. The app uploads in the background. Confirm through the connected account that
+   the new files arrived with the right size, always including the largest. Say
+   what was checked, and do not call a file stored before it was confirmed.
+
+**Without the app,** upload through the connected account, which accepted files up
+to about 7 MB when tested. List `resources` (follow every result page), save the
+titles and sizes as JSON outside both repositories, and run the script with
+`--listing "<listing.json>" --limit-mb 7` instead of `--target`. Upload each file
+under `upload` by its `reference` and `type`, without converting it to a Google
+format; never retype or paste file contents. Repeat until nothing is left, and ask
+the researcher to add the files under `too_large` by hand.
+
+Tell the researcher the folder link, how many files were stored and which are
+missing. If neither way is available, say so, keep `sources/`, and ask the
+researcher to add the files to the approved location.
+
+## 6. Resume from another device or provider
 
 Ask for the existing project location and exact approved private repo. On a
 new device clone that private repo (not this public fork) after rechecking
@@ -135,9 +196,10 @@ mode, or prior records. Confirm next action and pending researcher approvals.
 Re-present outstanding pitch, document-selection and direction approvals for Stage -1; otherwise use
 the original pipeline's resume logic. A finished draft is not reopened without
 the researcher requesting it. Providers may need different commands and tools;
-the same saved research records carry over. Share only authorized files.
+the same saved research records carry over. Get document copies from the cloud
+folder in section 5. Share only authorized files.
 
-## 6. Maintain design integrity
+## 7. Maintain design integrity
 
 During workflow customization, use feedback to identify generalizable design
 principles; propose additional changes and await approval. Recheck all affected

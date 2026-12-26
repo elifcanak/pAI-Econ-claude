@@ -27,5 +27,9 @@ manuscript.log
 *.ilean
 *.trace
 lean_proofs/build/
+
+# Copies of source documents: stored in the researcher's cloud folder, never here
+sources/
+
 .DS_Store
 Thumbs.db

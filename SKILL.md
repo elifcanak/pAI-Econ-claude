@@ -159,6 +159,7 @@ Read `prompts/mode-empirical-companion.md` in full at Stage 0 when this mode is 
     │   ├── EconLean/Proofs.lean                  #   the only file proof search may modify
     │   ├── EconLean/VerificationAudit.lean       #   type lock + #print axioms
     │   └── build/                                #   oleans, git-ignored
+    ├── sources/                                # optional: document copies, git-ignored, stored in the cloud folder
     ├── initial_context/
     │   └── hypothesis.md                        # Raw user input (verbatim, never modified)
     ├── outputs/
@@ -1104,7 +1105,7 @@ Key fields to maintain:
 
 ## Resume Protocol
 
-First apply `docs/customized-workflow.md` section 5: verify the approved private repo, retrieve the latest version without overwriting local work, read the handover and underlying records, update the local workspace path, and confirm pending approvals. If Stage -1 is awaiting a plan, structure or direction decision, re-present it and wait; if in progress, use the saved approved plan. If synchronization fails, stop. The following original resume steps apply once Stage 0 starts.
+First apply `docs/customized-workflow.md` section 6: verify the approved private repo, retrieve the latest version without overwriting local work, read the handover and underlying records, update the local workspace path, and confirm pending approvals. If Stage -1 is awaiting a plan, structure or direction decision, re-present it and wait; if in progress, use the saved approved plan. If synchronization fails, stop. The following original resume steps apply once Stage 0 starts.
 
 If invoked with `--resume <workspace_path>`:
 1. Read `state.json` from that workspace, including `mode`. A state file with no `mode` key is `theory-development`. The resumed mode governs the rest of the run; a mode token in the resume invocation is ignored.
