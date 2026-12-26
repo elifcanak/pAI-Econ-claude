@@ -140,7 +140,8 @@ always the same and needs no approval:
 
 1. **One minute:** the overall analysis in about 200 words.
 2. **Five minutes:** the overall analysis in about 1,000 words.
-3. **Document summaries:** one per document read in full.
+3. **Document summaries:** one per document read in full, then, in a separate
+   section, shorter ones for documents read in part that add something important.
 
 Write the document summaries first, then the five-minute version from them, then
 the one-minute version.
@@ -200,7 +201,9 @@ product. Every statement must be traceable to the document summaries.
 
 ### Rules for the whole report
 
-- Use only documents read in full.
+- Rely mainly on documents read in full. A document read in part may be used when
+  it contributes meaningfully; its summary states which pages were read and
+  covers only those. Never use a document known only from its abstract.
 - Do not use separate sections or labels for facts, views, interpretations or
   unknowns.
 - Leave out what is unknown or was not found. Do not list gaps, and do not fill
